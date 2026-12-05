@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crave — Order something delicious</title>
+  <style>
+    :root {
+      --ink: #28221f;
+      --muted: #817a75;
+      --orange: #ef6b3e;
+      --cream: #fff9f3;
+      --line: #eee8e2;
+      --green: #54845a;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Arial, sans-serif;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 92%); margin: auto; }
+
+    header {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .logo { font-size: 25px; font-weight: 800; letter-spacing: -1px; }
+    .logo span { color: var(--orange); }
+    nav { display: flex; gap: 27px; color: var(--muted); font-size: 14px; }
+    nav a:hover { color: var(--orange); }
+    .cart-button, .order-button {
+      border: 0;
+      border-radius: 25px;
+      padding: 12px 18px;
+      color: white;
+      background: var(--orange);
+      font-weight: 700;
+    }
+    .cart-button { background: var(--ink); }
+    .menu-toggle { display: none; border: 0; background: none; font-size: 23px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 36px;
+      padding: 50px 0;
+    }
+    .eyebrow {
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+    h1 { margin: 14px 0; font-size: clamp(42px, 6vw, 68px); line-height: 1.05; }
+    .hero p { max-width: 430px; color: var(--muted); line-height: 1.7; }
+    .hero-actions { display: flex; gap: 13px; margin-top: 24px; }
+    .hero-photo {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 24px;
+    }
+    .delivery-note { margin-top: 20px; color: var(--muted); font-size: 13px; }
+
+    .offer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 22px 27px;
+      border-radius: 16px;
+      background: #ffeadb;
+    }
+    .offer h2 { margin: 0 0 5px; font-size: 21px; }
+    .offer p { margin: 0; color: #77675d; font-size: 13px; }
+    .offer strong { color: var(--orange); font-size: 24px; white-space: nowrap; }
+
+    section { padding: 42px 0; }
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    h2 { margin: 7px 0; font-size: 30px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .search {
+      width: 225px;
+      padding: 12px 15px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      outline-color: var(--orange);
+    }
+
+    .categories { display: flex; gap: 9px; overflow-x: auto; padding-bottom: 8px; }
+    .category {
+      padding: 10px 17px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: white;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .category.active { border-color: var(--ink); background: var(--ink); color: white; }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .food-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: white;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .food-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px #33271d12; }
+    .food-image { position: relative; height: 190px; }
+    .food-image img { width: 100%; height: 100%; object-fit: cover; }
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 7px 10px;
+      border-radius: 20px;
+      background: white;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .food-details { padding: 15px; }
+    .food-details h3 { margin: 0 0 7px; font-size: 18px; }
+    .food-details p { min-height: 36px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .food-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+    .price { font-size: 18px; font-weight: 800; }
+    .add-button {
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      color: white;
+      background: var(--orange);
+      font-size: 22px;
+    }
+    .rating { color: #e5a328; font-size: 12px; }
+
+    .restaurant-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: white;
+      text-align: center;
+    }
+    .restaurant-info strong { display: block; margin-bottom: 5px; }
+
+    .review {
+      padding: 20px;
+      border-radius: 14px;
+      background: white;
+      border: 1px solid var(--line);
+    }
+    .review p { color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .review strong { font-size: 13px; }
+
+    footer { padding: 25px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 20px);
+      padding: 12px 18px;
+      border-radius: 25px;
+      background: var(--ink);
+      color: white;
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 720px) {
+      nav { display: none; }
+      .menu-toggle { display: block; }
+      .hero { grid-template-columns: 1fr; padding: 35px 0; }
+      .hero-photo { height: 280px; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .food-image { height: 150px; }
+      .restaurant-info { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 460px) {
+      .section-title { display: block; }
+      .search { width: 100%; margin-top: 13px; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+      .food-image { height: 125px; }
+      .food-details { padding: 11px; }
+      .food-details h3 { font-size: 15px; }
+      .food-details p { min-height: 55px; }
+      .offer { align-items: start; flex-direction: column; }
+      .hero-actions { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <a class="logo" href="#">crave<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#menu">Menu</a>
+      <a href="#offers">Offers</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <button class="cart-button" id="cartButton">🛒 Cart (<span id="cartCount">0</span>)</button>
+    <button class="menu-toggle" aria-label="Go to menu" onclick="location.href='#menu'">☰</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Fresh from our kitchen</div>
+        <h1>Good food.<br>Good mood.</h1>
+        <p>Fresh ingredients, big flavors, and your new favorite meal delivered right to your door.</p>
+        <div class="hero-actions">
+          <a class="order-button" href="#menu">Order now ↓</a>
+          <a href="#restaurant" class="order-button" style="background:var(--ink)">About us</a>
+        </div>
+        <div class="delivery-note">★ 4.9/5 customer rating &nbsp; · &nbsp; Free delivery over $30</div>
+      </div>
+      <img class="hero-photo"
+        src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1100&q=85"
+        alt="Freshly baked pizza topped with vegetables">
+    </section>
+
+    <section id="offers" style="padding-top:0">
+      <div class="offer">
+        <div>
+          <h2>Your first order tastes even better</h2>
+          <p>Use code <strong>FIRSTBITE</strong> at checkout for a little treat.</p>
+        </div>
+        <strong>20% OFF</strong>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="section-title">
+        <div>
+          <div class="eyebrow">Made fresh, just for you</div>
+          <h2>Explore our menu</h2>
+          <div class="muted">Made with care. Enjoyed with friends.</div>
+        </div>
+        <input class="search" id="search" type="search" placeholder="Search dishes..." aria-label="Search menu">
+      </div>
+      <div class="categories" id="categories"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <section id="restaurant">
+      <div class="eyebrow">Come hungry, leave happy</div>
+      <h2>A neighborhood favorite</h2>
+      <p class="muted">Fresh food, friendly faces, and a seat saved just for you.</p>
+      <div class="restaurant-info">
+        <div><strong>📍 Find us</strong><span class="muted">24 Market Street, Downtown</span></div>
+        <div><strong>🕒 Opening hours</strong><span class="muted">Daily, 11:00 AM – 10:00 PM</span></div>
+        <div><strong>🚴 Delivery</strong><span class="muted">Usually at your door in 25–35 min</span></div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="eyebrow">Kind words from happy tables</div>
+      <h2>What our customers say</h2>
+      <article class="review">
+        <div class="rating">★★★★★</div>
+        <p>“The food arrived hot, the portions were generous, and the crispy chicken burger was incredible. Definitely ordering again!”</p>
+        <strong>— Jamie R. · Local customer</strong>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2025 Crave Kitchen · Fresh food, made with love.</div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const dishes = [
+      {
+        name: "Garden veggie pizza", category: "Pizza", price: 14.5, rating: "4.9",
+        badge: "Bestseller", image: "photo-1513104890138-7c749659a591",
+        description: "Roasted peppers, mushrooms, basil and mozzarella."
+      },
+      {
+        name: "Crispy chicken burger", category: "Burgers", price: 12.0, rating: "4.8",
+        badge: "Fan favorite", image: "photo-1568901346375-23c9450c58cd",
+        description: "Golden chicken, crunchy slaw and house-made sauce."
+      },
+      {
+        name: "Creamy pesto pasta", category: "Pasta", price: 13.5, rating: "4.9",
+        badge: "Vegetarian", image: "photo-1473093295043-cdd812d0e601",
+        description: "Fresh basil pesto, parmesan and toasted pine nuts."
+      },
+      {
+        name: "Loaded street tacos", category: "Mains", price: 11.5, rating: "4.7",
+        badge: "Guest favorite", image: "photo-1551509580-efbcbf6a1a8f",
+        description: "Three soft tacos with salsa, lime and fresh cilantro."
+      },
+      {
+        name: "Golden crispy fries", category: "Sides", price: 5.0, rating: "4.8",
+        badge: "Always a hit", image: "photo-1573080496219-bb080dd4f877",
+        description: "Hand-cut potatoes, sea salt and our tangy dip."
+      },
+      {
+        name: "Chocolate brownie", category: "Desserts", price: 6.5, rating: "5.0",
+        badge: "Sweet treat", image: "photo-1606313564200-e75d5e30476c",
+        description: "Rich chocolate brownie with a soft, fudgy center."
+      },
+      {
+        name: "Fresh berry lemonade", category: "Drinks", price: 4.5, rating: "4.8",
+        badge: "Made fresh", image: "photo-1513558161293-cdaf765edfd7",
+        description: "Freshly squeezed lemon with a handful of berries."
+      },
+      {
+        name: "Avocado garden salad", category: "Mains", price: 10.5, rating: "4.7",
+        badge: "Fresh pick", image: "photo-1512621776951-a57141f2eefd",
+        description: "Crisp greens, avocado, tomatoes and lemon dressing."
+      }
+    ];
+
+    const categories = ["All", "Pizza", "Burgers", "Pasta", "Mains", "Sides", "Desserts", "Drinks"];
+    let selectedCategory = "All";
+    let query = "";
+    let cartCount = 0;
+
+    const grid = document.querySelector("#menuGrid");
+    const imageUrl = (id) =>
+      `https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=80`;
+
+    document.querySelector("#categories").innerHTML = categories.map((category, index) =>
+      `<button class="category ${index === 0 ? "active" : ""}" data-category="${category}">${category}</button>`
+    ).join("");
+
+    function renderDishes() {
+      const filtered = dishes.filter(dish => {
+        const matchesCategory = selectedCategory === "All" || dish.category === selectedCategory;
+        const matchesSearch = `${dish.name} ${dish.description} ${dish.category}`
+          .toLowerCase().includes(query.toLowerCase());
+        return matchesCategory && matchesSearch;
+      });
+
+      grid.innerHTML = filtered.length ? filtered.map(dish => `
+        <article class="food-card">
+          <div class="food-image">
+            <img loading="lazy" src="${imageUrl(dish.image)}" alt="${dish.name}">
+            <span class="badge">${dish.badge}</span>
+          </div>
+          <div class="food-details">
+            <div class="rating">★ ${dish.rating}</div>
+            <h3>${dish.name}</h3>
+            <p>${dish.description}</p>
+            <div class="food-bottom">
+              <span class="price">$${dish.price.toFixed(2)}</span>
+              <button class="add-button" data-add="${dish.name}" aria-label="Add ${dish.name} to cart">+</button>
+            </div>
+          </div>
+        </article>
+      `).join("") : `<div class="empty">No dishes found. Try another search.</div>`;
+
+      grid.querySelectorAll("[data-add]").forEach(button => {
+        button.addEventListener("click", () => addToCart(button.dataset.add));
+      });
+    }
+
+    document.querySelector("#categories").addEventListener("click", event => {
+      const button = event.target.closest(".category");
+      if (!button) return;
+      document.querySelectorAll(".category").forEach(item => item.classList.remove("active"));
+      button.classList.add("active");
+      selectedCategory = button.dataset.category;
+      renderDishes();
+    });
+
+    document.querySelector("#search").addEventListener("input", event => {
+      query = event.target.value;
+      renderDishes();
+    });
+
+    function addToCart(name) {
+      cartCount++;
+      document.querySelector("#cartCount").textContent = cartCount;
+      const toast = document.querySelector("#toast");
+      toast.textContent = `${name} added to your cart`;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1600);
+    }
+
+    document.querySelector("#cartButton").addEventListener("click", () => {
+      alert(`You have ${cartCount} item${cartCount === 1 ? "" : "s"} in your cart.`);
+    });
+
+    renderDishes();
+  </script>
+</body>
+</html>
