@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Information Portal</title>
+
+  <style>
+    :root {
+      --blue: #2457a7;
+      --ink: #243247;
+      --muted: #66758a;
+      --bg: #f3f6fb;
+      --line: #dce4ef;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    header {
+      background: var(--blue);
+      color: white;
+      padding: 22px 7%;
+    }
+
+    header h1 { margin: 0 0 6px; }
+    header p { margin: 0; }
+
+    nav {
+      background: white;
+      padding: 13px 7%;
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav a {
+      color: var(--blue);
+      text-decoration: none;
+      margin-right: 18px;
+      font-weight: bold;
+    }
+
+    main {
+      width: min(1000px, 92%);
+      margin: 28px auto;
+    }
+
+    .welcome { margin-bottom: 20px; }
+    .welcome h2 { margin-bottom: 5px; }
+    .welcome p { color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .card h3 { margin-top: 0; }
+
+    label {
+      display: block;
+      margin: 12px 0 5px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 16px;
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 7px;
+      background: var(--blue);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .notice {
+      margin: 10px 0;
+      padding: 12px;
+      background: #fff9ec;
+      border-left: 4px solid #f0ad39;
+      border-radius: 5px;
+    }
+
+    .notice strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .full { margin-top: 18px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    footer {
+      padding: 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; }
+      nav a { margin-right: 10px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Student Information Portal</h1>
+    <p>Your school information in one place</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#profile">My Profile</a>
+    <a href="#announcements">Announcements</a>
+    <a href="#timetable">Timetable</a>
+  </nav>
+
+  <main id="home">
+    <section class="welcome">
+      <h2>Welcome, Student!</h2>
+      <p>View your profile, school announcements, and today's classes.</p>
+    </section>
+
+    <div class="grid">
+      <section class="card" id="profile">
+        <h3>Student Profile</h3>
+
+        <form onsubmit="event.preventDefault(); alert('Demo only: this form does not save information.');">
+          <label for="student-name">Full name</label>
+          <input id="student-name" placeholder="Enter your name" required>
+
+          <label for="student-id">Student ID</label>
+          <input id="student-id" placeholder="Enter your student ID">
+
+          <label for="grade">Grade or course</label>
+          <input id="grade" placeholder="e.g. Grade 10">
+
+          <label for="section">Class section</label>
+          <select id="section">
+            <option value="">Select a section</option>
+            <option>Section A</option>
+            <option>Section B</option>
+            <option>Section C</option>
+          </select>
+
+          <button type="submit">View My Information</button>
+        </form>
+      </section>
+
+      <section class="card" id="announcements">
+        <h3>Announcements</h3>
+
+        <div class="notice">
+          <strong>Science Fair</strong>
+          Project submissions are due Friday.
+        </div>
+
+        <div class="notice">
+          <strong>Library Hours</strong>
+          The library is open until 5:00 PM this week.
+        </div>
+
+        <div class="notice">
+          <strong>Sports Day</strong>
+          Remember to bring your permission form.
+        </div>
+      </section>
+    </div>
+
+    <section class="card full" id="timetable">
+      <h3>Today's Timetable</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Subject</th>
+            <th>Room</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>9:00 AM</td>
+            <td>Mathematics</td>
+            <td>Room 12</td>
+          </tr>
+          <tr>
+            <td>10:30 AM</td>
+            <td>Computer Science</td>
+            <td>Lab 2</td>
+          </tr>
+          <tr>
+            <td>1:00 PM</td>
+            <td>English</td>
+            <td>Room 8</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>Student Information Portal · Demo page</footer>
+</body>
+</html>
